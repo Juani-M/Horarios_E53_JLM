@@ -3,6 +3,10 @@
 <meta name="description" content="Consultá el próximo servicio según tu origen, destino y día.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#9b1b1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horarios E-53">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Horarios E-53">
 <meta property="og:description" content="Consultá el próximo servicio según tu origen, destino y día.">
@@ -77,6 +81,8 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .who .chip{flex:1 1 auto}
 .direct{font-size:12px;font-weight:700;letter-spacing:.03em;border:1.5px solid var(--accent);color:var(--accent);border-radius:6px;padding:2px 7px}
 .next .direct{color:var(--ink-fg);border-color:currentColor}
+.install{font:inherit;font-size:16px;font-weight:600;width:100%;padding:12px;background:var(--go);color:#1a1a1a;border:0;border-radius:10px;cursor:pointer}
+.ios{font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .share{font:inherit;font-size:16px;font-weight:600;width:100%;padding:12px;background:var(--ink);color:var(--ink-fg);border:0;border-radius:10px;cursor:pointer}
 .item.past{opacity:.4}
 .all{font:inherit;font-size:16px;font-weight:600;width:100%;padding:12px;background:var(--surface);color:var(--fg);border:2px solid var(--ink);border-radius:10px;cursor:pointer}
@@ -121,6 +127,8 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 
   <section id="res" aria-live="polite" style="display:flex;flex-direction:column;gap:16px"></section>
   <button class="all" id="todos" type="button" hidden>Ver todos los horarios</button>
+  <button class="install" id="install" type="button" hidden>📲 Instalar en el celular (funciona sin internet)</button>
+  <div class="ios" id="iosHelp" hidden>En iPhone: tocá <b>Compartir</b> (el cuadrado con la flecha) y elegí <b>Agregar a inicio</b>.</div>
   <button class="share" id="share" type="button">Compartir la app</button>
   <span class="note" id="sharemsg" role="status"></span>
   <p class="note">El tipo de día se detecta solo (hábil, sábado, domingo o feriado nacional). Podés cambiarlo a mano. La tarifa interurbana (vigente desde 01/10/2026) se muestra solo en los servicios de Intercórdoba. Horarios de paso por cada localidad según la grilla coordinada.</p>
@@ -474,6 +482,20 @@ $('share').onclick=async()=>{
 };
 $('todos').onclick=()=>{ showAll=!showAll; render(); };
 useNow();
+</script>
+<script>
+// Instalación como app + uso sin internet
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{})); }
+(()=>{
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+  if(standalone) return;
+  let ev=null; const btn=document.getElementById('install'), help=document.getElementById('iosHelp');
+  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; btn.hidden=false; });
+  window.addEventListener('appinstalled',()=>{ btn.hidden=true; help.hidden=true; });
+  btn.onclick=async()=>{ if(!ev) return; ev.prompt(); try{ await ev.userChoice; }catch(_){} ev=null; btn.hidden=true; };
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios){ btn.hidden=false; btn.onclick=()=>{ help.hidden=!help.hidden; }; }
+})();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
