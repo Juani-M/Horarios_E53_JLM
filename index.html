@@ -35,6 +35,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size
   padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 h1{font-family:var(--font-num);font-size:26px;font-weight:700;margin:0;letter-spacing:.01em;color:var(--accent)}
+.vig{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+.vig div{background:var(--surface);color:var(--fg);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35}
+.vig .ok{border:2px solid var(--inter)}
+.vig .warn{border:2px solid var(--go)}
 .sub{color:var(--muted);font-size:14px;margin:2px 0 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
 label,.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
@@ -91,8 +95,12 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 </head><body>
 <main>
   <header>
-    <h1>Horarios E-53</h1>
-    <p class="sub">Córdoba – Río Ceballos – Jesús María · Intercórdoba (vigencia 21/12/2026), Fono Bus y Mi Bus (vigencia 02/11/2026)</p>
+    <h1>HORARIOS E-53</h1>
+    <p class="sub">Córdoba – Río Ceballos – Jesús María</p>
+    <div class="vig" role="note">
+      <div class="ok"><strong>Intercórdoba:</strong> horarios actualizados, vigentes desde el <strong>21/12/2026</strong> (días hábiles).</div>
+      <div class="warn"><strong>Atención:</strong> <strong>Fono Bus</strong> y <strong>Mi Bus</strong> todavía <strong>no se actualizaron</strong> (siguen con la grilla del 02/11/2026). Pueden haber cambiado.</div>
+    </div>
   </header>
 
   <section class="panel" aria-label="Consulta">
