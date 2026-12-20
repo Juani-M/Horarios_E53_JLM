@@ -43,6 +43,16 @@ h1{font-family:var(--font-num);font-size:26px;font-weight:700;margin:0;letter-sp
 .news[hidden]{display:none}
 .news b{font-weight:700}
 .news button{font:inherit;font-weight:700;flex:none;background:var(--go);color:#1a1a1a;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+.fest{display:none;margin:0 0 6px}
+.fest.on{display:block}
+.fest svg{display:block;width:100%;height:30px;overflow:visible}
+.fest .wire{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.55}
+.fest .bulb{animation:tw 3.2s ease-in-out infinite}
+.fest .bulb:nth-child(2n){animation-delay:.8s}.fest .bulb:nth-child(3n){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.fest .bulb{animation:none}}
+.fest-msg{display:none;color:var(--muted);font-size:13px;margin:4px 0 0}
+.fest-msg.on{display:block}
 .sub{color:var(--muted);font-size:14px;margin:2px 0 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
 label,.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
@@ -99,9 +109,11 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 </head><body>
 <main>
   <div class="news" id="news" role="status" hidden><div id="newsTxt"></div><button type="button" id="newsOk">Entendido</button></div>
+  <div class="fest" id="fest" aria-hidden="true"><svg viewBox="0 0 360 20" preserveAspectRatio="none"><path class="wire" d="M-4,4 Q6.0,12 12.0,4 Q28.8,12 45.6,4 Q62.4,12 79.2,4 Q96.0,12 112.8,4 Q129.6,12 146.4,4 Q163.2,12 180.0,4 Q196.8,12 213.6,4 Q230.4,12 247.2,4 Q264.0,12 280.8,4 Q297.6,12 314.4,4 Q331.2,12 348.0,4 Q354.0,12 360.0,4 "/><g class="bulb"><path d="M12.0,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="12.0" cy="12" rx="3.4" ry="4.6" fill="#c00000"/></g><g class="bulb"><path d="M45.6,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="45.6" cy="12" rx="3.4" ry="4.6" fill="#f5b800"/></g><g class="bulb"><path d="M79.2,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="79.2" cy="12" rx="3.4" ry="4.6" fill="#00a651"/></g><g class="bulb"><path d="M112.8,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="112.8" cy="12" rx="3.4" ry="4.6" fill="#e6007e"/></g><g class="bulb"><path d="M146.4,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="146.4" cy="12" rx="3.4" ry="4.6" fill="#c00000"/></g><g class="bulb"><path d="M180.0,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="180.0" cy="12" rx="3.4" ry="4.6" fill="#f5b800"/></g><g class="bulb"><path d="M213.6,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="213.6" cy="12" rx="3.4" ry="4.6" fill="#00a651"/></g><g class="bulb"><path d="M247.2,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="247.2" cy="12" rx="3.4" ry="4.6" fill="#e6007e"/></g><g class="bulb"><path d="M280.8,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="280.8" cy="12" rx="3.4" ry="4.6" fill="#c00000"/></g><g class="bulb"><path d="M314.4,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="314.4" cy="12" rx="3.4" ry="4.6" fill="#f5b800"/></g><g class="bulb"><path d="M348.0,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="348.0" cy="12" rx="3.4" ry="4.6" fill="#00a651"/></g></svg></div>
   <header>
     <h1>HORARIOS E-53</h1>
     <p class="sub">Córdoba – Río Ceballos – Jesús María</p>
+    <p class="fest-msg" id="festMsg">Felices fiestas y buen viaje en el 2027 🎄</p>
     <div class="vig" role="note">
       <div class="ok"><strong>Intercórdoba:</strong> horarios actualizados, vigentes desde el <strong>21/12/2026</strong> (días hábiles).</div>
       <div class="warn"><strong>Atención:</strong> los horarios de <strong>Fono Bus</strong> y <strong>Mi Bus</strong> son los de la grilla del 02/11/2026 y se actualizarán apenas se reciban sus nuevas grillas. Pueden haber cambiado.</div>
@@ -502,6 +514,15 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
   if(seen===NEWS.id) return;
   document.getElementById('newsTxt').innerHTML=NEWS.txt; box.hidden=false;
   document.getElementById('newsOk').onclick=()=>{ box.hidden=true; try{ localStorage.setItem('e53_news',NEWS.id); }catch(_){} };
+})();
+</script>
+<script>
+// Adorno de fiestas: se muestra solo del 8/12 al 6/1 (hora de Argentina).
+(()=>{
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'America/Argentina/Buenos_Aires',month:'numeric',day:'numeric'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,+x.value]));
+  const on=(p.month===12&&p.day>=8)||(p.month===1&&p.day<=6)||location.search.includes('fiestas');
+  if(!on) return;
+  document.getElementById('fest').classList.add('on'); document.getElementById('festMsg').classList.add('on');
 })();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
