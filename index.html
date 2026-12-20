@@ -39,6 +39,10 @@ h1{font-family:var(--font-num);font-size:26px;font-weight:700;margin:0;letter-sp
 .vig div{background:var(--surface);color:var(--fg);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35}
 .vig .ok{border:2px solid var(--inter)}
 .vig .warn{border:2px solid var(--go)}
+.news{display:flex;gap:12px;align-items:flex-start;background:var(--ink);color:var(--ink-fg);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.35}
+.news[hidden]{display:none}
+.news b{font-weight:700}
+.news button{font:inherit;font-weight:700;flex:none;background:var(--go);color:#1a1a1a;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
 .sub{color:var(--muted);font-size:14px;margin:2px 0 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
 label,.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
@@ -94,6 +98,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 
 </head><body>
 <main>
+  <div class="news" id="news" role="status" hidden><div id="newsTxt"></div><button type="button" id="newsOk">Entendido</button></div>
   <header>
     <h1>HORARIOS E-53</h1>
     <p class="sub">Córdoba – Río Ceballos – Jesús María</p>
@@ -486,6 +491,17 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
   btn.onclick=async()=>{ if(!ev) return; ev.prompt(); try{ await ev.userChoice; }catch(_){} ev=null; btn.hidden=true; };
   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios){ btn.hidden=false; btn.onclick=()=>{ help.hidden=!help.hidden; }; }
+})();
+</script>
+<script>
+// Aviso de novedades: aparece una sola vez por cambio. Para un aviso nuevo, cambiar id y texto.
+(()=>{
+  const NEWS={id:'2026-12-21-inter',txt:'<b>Se actualizaron los horarios de Intercórdoba</b>, vigentes desde el <b>21/12/2026</b> (días hábiles). Fono Bus y Mi Bus se actualizan apenas se reciban sus grillas.'};
+  const box=document.getElementById('news'); if(!box) return;
+  let seen=null; try{ seen=localStorage.getItem('e53_news'); }catch(_){}
+  if(seen===NEWS.id) return;
+  document.getElementById('newsTxt').innerHTML=NEWS.txt; box.hidden=false;
+  document.getElementById('newsOk').onclick=()=>{ box.hidden=true; try{ localStorage.setItem('e53_news',NEWS.id); }catch(_){} };
 })();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
