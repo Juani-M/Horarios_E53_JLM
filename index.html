@@ -39,6 +39,9 @@ h1{font-family:var(--font-num);font-size:26px;font-weight:700;margin:0;letter-sp
 .vig div{background:var(--surface);color:var(--fg);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35}
 .vig .ok{border:2px solid var(--inter)}
 .vig .warn{border:2px solid var(--go)}
+.alerta{background:#f5b800;color:#1a1a1a;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.4;border:2px solid #1a1a1a}
+.alerta[hidden]{display:none}
+.alerta strong{font-weight:800}
 .news{display:flex;gap:12px;align-items:flex-start;background:var(--ink);color:var(--ink-fg);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.35}
 .news[hidden]{display:none}
 .news b{font-weight:700}
@@ -108,6 +111,10 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 
 </head><body>
 <main>
+  <div class="alerta" id="alerta" role="alert" hidden>
+    <strong>⚠ Lunes 21/12, de 10 a 14 h: asambleas y movilización gremial.</strong>
+    Habrá asambleas en las terminales de ómnibus de la provincia y movilización en la Terminal de Córdoba. <strong>El servicio puede verse resentido</strong> (demoras o servicios que no salgan) en ese horario. Consultá antes de viajar.
+  </div>
   <div class="news" id="news" role="status" hidden><div id="newsTxt"></div><button type="button" id="newsOk">Entendido</button></div>
   <div class="fest" id="fest" aria-hidden="true"><svg viewBox="0 0 360 20" preserveAspectRatio="none"><path class="wire" d="M-4,4 Q6.0,12 12.0,4 Q28.8,12 45.6,4 Q62.4,12 79.2,4 Q96.0,12 112.8,4 Q129.6,12 146.4,4 Q163.2,12 180.0,4 Q196.8,12 213.6,4 Q230.4,12 247.2,4 Q264.0,12 280.8,4 Q297.6,12 314.4,4 Q331.2,12 348.0,4 Q354.0,12 360.0,4 "/><g class="bulb"><path d="M12.0,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="12.0" cy="12" rx="3.4" ry="4.6" fill="#c00000"/></g><g class="bulb"><path d="M45.6,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="45.6" cy="12" rx="3.4" ry="4.6" fill="#f5b800"/></g><g class="bulb"><path d="M79.2,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="79.2" cy="12" rx="3.4" ry="4.6" fill="#00a651"/></g><g class="bulb"><path d="M112.8,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="112.8" cy="12" rx="3.4" ry="4.6" fill="#e6007e"/></g><g class="bulb"><path d="M146.4,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="146.4" cy="12" rx="3.4" ry="4.6" fill="#c00000"/></g><g class="bulb"><path d="M180.0,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="180.0" cy="12" rx="3.4" ry="4.6" fill="#f5b800"/></g><g class="bulb"><path d="M213.6,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="213.6" cy="12" rx="3.4" ry="4.6" fill="#00a651"/></g><g class="bulb"><path d="M247.2,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="247.2" cy="12" rx="3.4" ry="4.6" fill="#e6007e"/></g><g class="bulb"><path d="M280.8,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="280.8" cy="12" rx="3.4" ry="4.6" fill="#c00000"/></g><g class="bulb"><path d="M314.4,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="314.4" cy="12" rx="3.4" ry="4.6" fill="#f5b800"/></g><g class="bulb"><path d="M348.0,4 v4" stroke="var(--muted)" stroke-width="1" opacity=".6"/><ellipse cx="348.0" cy="12" rx="3.4" ry="4.6" fill="#00a651"/></g></svg></div>
   <header>
@@ -527,4 +534,11 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+// Alerta por asambleas del lunes 21/12/2026: visible desde el 20/12 18:00 hasta el fin del 21/12 (hora de Argentina).
+(()=>{
+  const ahora=Date.now(), desde=Date.parse('2026-12-20T18:00:00-03:00'), hasta=Date.parse('2026-12-22T00:00:00-03:00');
+  if((ahora>=desde&&ahora<hasta)||location.search.includes('alerta')){ const a=document.getElementById('alerta'); if(a) a.hidden=false; }
+})();
+</script>
 </body></html>
