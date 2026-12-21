@@ -234,7 +234,7 @@ INTER|L a V|18:00,19:05,-,19:25,19:35,-,19:40,-,-,-,-
 INTER|L a V|05:40,06:40,-,06:55,07:05,-,07:10,-,-,-,-
 INTER|L a V|09:40,10:45,-,11:05,11:15,-,11:20,-,-,-,-
 INTER|L a V|07:00,08:05,-,08:25,08:35,-,08:40,08:55,09:05,09:15,09:40
-INTER|L a V|09:00,10:05,-,10:25,10:35,-,10:40,10:55,11:05,11:15,11:40|JUEVES
+INTER|L a V|09:00,10:05,-,10:25,10:35,-,10:40,10:55,11:05,11:15,11:40
 INTER|L a V|-,-,-,06:10,06:20,-,06:30,06:55,07:05,-,07:30`),vuelta:P(`
 FONO|L a V|-,-,04:20,04:30,04:45,-,04:55,05:05,-,05:25,06:30
 FONO|L a V|-,-,-,-,05:15,-,05:25,05:35,-,05:55,07:00
@@ -290,7 +290,7 @@ FONO|L a V|-,-,-,-,23:00,-,23:10,23:20,-,23:40,00:45
 INTER|L a V|07:00,07:25,07:35,07:45,08:00,-,08:10,08:20,-,08:40,09:40
 INTER|L a V|08:00,08:25,08:35,08:45,09:00,-,09:10,09:20,-,09:40,10:40
 INTER|L a V|-,-,-,-,06:35,-,06:45,06:55,-,07:15,08:15
-INTER|L a V|-,-,12:55,13:05,13:20,-,13:30,13:40,-,14:00,15:00
+INTER|L a V|-,-,-,-,13:20,-,13:30,13:40,-,14:00,15:00
 INTER|L a V|-,-,-,-,17:20,-,17:30,17:40,-,18:00,19:00
 INTER|L a V|-,-,-,-,07:05,-,07:15,07:25,-,07:45,08:45
 INTER|L a V|-,-,-,-,15:00,-,15:10,15:20,-,15:40,16:40
@@ -306,6 +306,7 @@ INTER|L a V|-,-,-,-,09:40,-,09:50,10:00,-,10:20,11:20
 INTER|L a V|-,-,-,-,07:20,-,07:30,07:40,-,08:00,09:00
 INTER|L a V|-,-,-,-,11:40,-,11:50,12:00,-,12:20,13:20
 INTER|L a V|10:00,10:25,10:35,10:45,11:00,-,11:10,11:20,-,11:40,12:40
+INTER|L a V|12:20,12:45,12:55,13:05,-,-,13:30,13:40,-,14:00,15:00|TRANSBORDO
 INTER|L a V|12:20,12:45,12:55,13:05,13:20,-,-,-,-,-,-|TRANSBORDO`)},
 F:{ida:P(`
 INTER|S,D y F|05:30,06:30,-,06:50,07:00,-,07:10,-,-,-,-
@@ -437,13 +438,13 @@ $('orig').value='AGUA DE ORO'; $('dest').value='CORDOBA';
 
 const mins = t => +t.slice(0,2)*60 + +t.slice(3,5);
 const cls = e => e.replace(' ','');
-const tagOf = s => s.n==='DIRECTO' ? '<span class="direct">DIRECTO · no entra a Río Ceballos</span>' : s.n==='JUEVES' ? '<span class="direct">SOLO JUEVES Y VIERNES</span>' : s.n==='TRANSBORDO' ? '<span class="direct">TRANSBORDO · en Agua de Oro, combina con el servicio de las 13:20 a Córdoba</span>' : '';
+const tagOf = s => s.n==='DIRECTO' ? '<span class="direct">DIRECTO · no entra a Río Ceballos</span>' : s.n==='TRANSBORDO' ? '<span class="direct">TRANSBORDO · en Agua de Oro, combina con el servicio de las 13:20 a Córdoba</span>' : '';
 const chip = e => `<span class="chip ${cls(e)}">${e}</span>`;
 
 function services(o,d){
   const dir = stops.indexOf(o) < stops.indexOf(d) ? 'ida' : 'vuelta';
   const names = D[dir], io = names.indexOf(o), id = names.indexOf(d);
-  return D[day==='H'?'H':'F'][dir].filter(r => day==='H' || (day==='S' ? r.d!=='D. y FER' : r.d!=='SABADO')).filter(r => r.n!=='JUEVES' || !live || ['Thu','Fri'].includes(nowBA().wd)).filter(r => r.t[io] && r.t[id]).map(r => ({e:r.e, dep:r.t[io], arr:r.t[id], n:r.n, lv: day!=='H' && r.d==='L a V'})).sort((a,b)=>mins(a.dep)-mins(b.dep));
+  return D[day==='H'?'H':'F'][dir].filter(r => day==='H' || (day==='S' ? r.d!=='D. y FER' : r.d!=='SABADO')).filter(r => r.t[io] && r.t[id]).map(r => ({e:r.e, dep:r.t[io], arr:r.t[id], n:r.n, lv: day!=='H' && r.d==='L a V'})).filter((x,i,arr)=>arr.findIndex(y=>y.e===x.e&&y.dep===x.dep&&y.arr===x.arr)===i).sort((a,b)=>mins(a.dep)-mins(b.dep));
 }
 
 function render(){
