@@ -408,8 +408,10 @@ setInterval(()=>{ if(live) useNow(); },30000);
 for(let i=0;i<24;i++){const o=document.createElement('option');o.value=o.textContent=String(i).padStart(2,'0');$('hh').appendChild(o);}
 for(let i=0;i<60;i++){const o=document.createElement('option');o.value=o.textContent=String(i).padStart(2,'0');$('mm').appendChild(o);}
 const getH=()=>$('hh').value+':'+$('mm').value, setH=v=>{$('hh').value=v.slice(0,2);$('mm').value=v.slice(3,5);};
+// Servicios Intercórdoba a El Talar (Mendiolaza): solo CBA↔TALAR, solo días hábiles, sin tarifa
+const TALAR={ida:[['11:50','12:40'],['17:00','17:50'],['18:00','18:50'],['20:00','20:50']],vuelta:[['07:00','07:50'],['08:00','08:50']]};
 const OCULTAS=['EL PUEBLITO','CERRO AZUL','LA PAMPA','LA QUEBRADA']; // sin columna en la grilla vigente: no se ofrecen
-for (const s of stops){ if(OCULTAS.includes(s)) continue; for (const id of ['orig','dest']){ const o=document.createElement('option'); o.value=s; o.textContent=nice(s); $(id).appendChild(o); } }
+for (const s of stops){ if(OCULTAS.includes(s)) continue; for (const id of ['orig','dest']){ const o=document.createElement('option'); o.value=s; o.textContent=nice(s); $(id).appendChild(o); } if(s==='CORDOBA') for (const id of ['orig','dest']){ const o=document.createElement('option'); o.value='EL TALAR'; o.textContent='El Talar'; $(id).appendChild(o); } }
 $('orig').value='AGUA DE ORO'; $('dest').value='CORDOBA';
 
 const mins = t => +t.slice(0,2)*60 + +t.slice(3,5);
@@ -418,6 +420,10 @@ const tagOf = s => s.n==='DIRECTO' ? '<span class="direct">DIRECTO · no entra a
 const chip = e => `<span class="chip ${cls(e)}">${e}</span>`;
 
 function services(o,d){
+  if (o==='EL TALAR' || d==='EL TALAR'){
+    const par = (o==='CORDOBA' && d==='EL TALAR') ? TALAR.ida : (o==='EL TALAR' && d==='CORDOBA') ? TALAR.vuelta : [];
+    return day==='H' ? par.map(([a,b])=>({e:'INTER',dep:a,arr:b})) : [];
+  }
   const dir = stops.indexOf(o) < stops.indexOf(d) ? 'ida' : 'vuelta';
   const names = D[dir], io = names.indexOf(o), id = names.indexOf(d);
   return D[day==='H'?'H':'F'][dir].filter(r => day==='H' || (day==='S' ? r.d!=='D. y FER' : r.d!=='SABADO')).filter(r => r.t[io] && r.t[id]).map(r => ({e:r.e, dep:r.t[io], arr:r.t[id], n:(r.n==='TRANSBORDO' && !(io<names.indexOf('AGUA DE ORO') && id>names.indexOf('AGUA DE ORO'))) ? undefined : r.n, lv: day!=='H' && r.d==='L a V'})).filter((x,i,arr)=>arr.findIndex(y=>y.e===x.e&&y.dep===x.dep&&y.arr===x.arr)===i).sort((a,b)=>mins(a.dep)-mins(b.dep));
@@ -425,7 +431,12 @@ function services(o,d){
 
 function render(){
   const o=$('orig').value, d=$('dest').value, res=$('res');
+  const tal=(o==='EL TALAR'||d==='EL TALAR'); // solo Inter hace estos servicios: se ocultan Fono y Mi Bus
+  for (const k of ['fF','fM']) $(k).style.display = tal ? 'none' : '';
+  if (tal && (emp==='FONO'||emp==='MI BUS')){ emp='*'; for (const k in F) $(k).setAttribute('aria-pressed',k==='f0'); }
   if (o===d){ res.innerHTML='<div class="panel"><p class="empty">Elegí un destino distinto del origen.</p></div>'; return; }
+  if ((o==='EL TALAR' || d==='EL TALAR') && !((o==='CORDOBA'||d==='CORDOBA'))){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">Los servicios a El Talar (Mendiolaza) unen solo Córdoba con El Talar.</p></div>'; return; }
+  if ((o==='EL TALAR' || d==='EL TALAR') && day!=='H'){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">Los servicios a El Talar (Mendiolaza) funcionan solo en días hábiles.</p></div>'; return; }
   const all0 = services(o,d), all = emp==='*' ? all0 : all0.filter(s=>s.e===emp);
   $('todos').hidden = !all.length;
   if (!all.length){ res.innerHTML='<div class="panel"><p class="empty">'+(all0.length ? 'Esa empresa no tiene servicios entre estas dos localidades en este tipo de día.' : 'Ningún servicio une estas dos localidades en este tipo de día.')+'</p></div>'; return; }
