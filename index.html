@@ -251,7 +251,8 @@ INTER|L a V|-,-,-,-,11:40,-,-,12:00,-,12:20,13:20
 FONO|L a V|-,-,-,-,12:00,-,-,12:20,-,12:40,13:40
 INTER|L a V|-,-,-,-,12:20,-,-,12:40,-,13:00,14:00
 FONO|L a V|-,-,-,12:25,12:40,-,-,13:00,-,13:20,14:20
-INTER|L a V|12:10,-,12:45,12:55,13:10,-,-,13:30,-,13:50,14:50
+INTER|L a V|12:20,-,12:55,13:05,13:20,-,-,13:40,-,14:00,15:00|TRANSBORDO
+INTER|L a V|-,-,-,-,13:20,-,-,13:40,-,14:00,15:00
 FONO|L a V|-,-,-,-,13:40,-,-,14:00,-,14:20,15:20
 INTER|L a V|-,-,-,-,14:10,-,-,14:30,-,14:50,15:50
 FONO|L a V|-,-,-,-,14:40,-,-,15:00,-,15:20,16:20
@@ -420,7 +421,7 @@ const chip = e => `<span class="chip ${cls(e)}">${e}</span>`;
 function services(o,d){
   const dir = stops.indexOf(o) < stops.indexOf(d) ? 'ida' : 'vuelta';
   const names = D[dir], io = names.indexOf(o), id = names.indexOf(d);
-  return D[day==='H'?'H':'F'][dir].filter(r => day==='H' || (day==='S' ? r.d!=='D. y FER' : r.d!=='SABADO')).filter(r => r.t[io] && r.t[id]).map(r => ({e:r.e, dep:r.t[io], arr:r.t[id], n:r.n, lv: day!=='H' && r.d==='L a V'})).filter((x,i,arr)=>arr.findIndex(y=>y.e===x.e&&y.dep===x.dep&&y.arr===x.arr)===i).sort((a,b)=>mins(a.dep)-mins(b.dep));
+  return D[day==='H'?'H':'F'][dir].filter(r => day==='H' || (day==='S' ? r.d!=='D. y FER' : r.d!=='SABADO')).filter(r => r.t[io] && r.t[id]).map(r => ({e:r.e, dep:r.t[io], arr:r.t[id], n:(r.n==='TRANSBORDO' && !(io<names.indexOf('AGUA DE ORO') && id>names.indexOf('AGUA DE ORO'))) ? undefined : r.n, lv: day!=='H' && r.d==='L a V'})).filter((x,i,arr)=>arr.findIndex(y=>y.e===x.e&&y.dep===x.dep&&y.arr===x.arr)===i).sort((a,b)=>mins(a.dep)-mins(b.dep));
 }
 
 function render(){
