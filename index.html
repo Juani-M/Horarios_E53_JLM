@@ -408,7 +408,8 @@ setInterval(()=>{ if(live) useNow(); },30000);
 for(let i=0;i<24;i++){const o=document.createElement('option');o.value=o.textContent=String(i).padStart(2,'0');$('hh').appendChild(o);}
 for(let i=0;i<60;i++){const o=document.createElement('option');o.value=o.textContent=String(i).padStart(2,'0');$('mm').appendChild(o);}
 const getH=()=>$('hh').value+':'+$('mm').value, setH=v=>{$('hh').value=v.slice(0,2);$('mm').value=v.slice(3,5);};
-for (const s of stops){ for (const id of ['orig','dest']){ const o=document.createElement('option'); o.value=s; o.textContent=nice(s); $(id).appendChild(o); } }
+const OCULTAS=['EL PUEBLITO','CERRO AZUL','LA PAMPA','LA QUEBRADA']; // sin columna en la grilla vigente: no se ofrecen
+for (const s of stops){ if(OCULTAS.includes(s)) continue; for (const id of ['orig','dest']){ const o=document.createElement('option'); o.value=s; o.textContent=nice(s); $(id).appendChild(o); } }
 $('orig').value='AGUA DE ORO'; $('dest').value='CORDOBA';
 
 const mins = t => +t.slice(0,2)*60 + +t.slice(3,5);
