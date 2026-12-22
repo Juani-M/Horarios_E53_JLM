@@ -115,7 +115,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
     <p class="sub">Córdoba – Río Ceballos – Jesús María</p>
     <p class="fest-msg" id="festMsg">Felices fiestas y buen viaje en el 2027 🎄</p>
     <div class="vig" role="note">
-      <div class="ok"><strong>Horarios actualizados</strong> de Intercórdoba, Fono Bus y Mi Bus, vigentes desde el <strong>21/12/2026</strong> (días hábiles).</div>
+      <div class="ok"><strong>Horarios actualizados</strong> de Intercórdoba, Fono Bus y Mi Bus, vigentes desde el <strong>21/12/2026</strong>.</div>
     </div>
   </header>
 
@@ -486,7 +486,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
 <script>
 // Aviso de novedades: aparece una sola vez por cambio. Para un aviso nuevo, cambiar id y texto.
 (()=>{
-  const NEWS={id:'2026-12-22-habiles',txt:'<b>Se actualizaron los horarios de Intercórdoba, Fono Bus y Mi Bus</b>, vigentes desde el <b>21/12/2026</b> (días hábiles). Sábados, domingos y feriados siguen con la grilla anterior por ahora.'};
+  const NEWS={id:'2026-12-22-habiles',txt:'<b>Se actualizaron los horarios de Intercórdoba, Fono Bus y Mi Bus</b>, vigentes desde el <b>21/12/2026</b>.'};
   const box=document.getElementById('news'); if(!box) return;
   let seen=null; try{ seen=localStorage.getItem('e53_news'); }catch(_){}
   if(seen===NEWS.id) return;
