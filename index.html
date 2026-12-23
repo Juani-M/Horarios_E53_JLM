@@ -115,6 +115,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
     <p class="sub">Córdoba – Río Ceballos – Jesús María</p>
     <p class="fest-msg" id="festMsg">Felices fiestas y buen viaje en el 2027 🎄</p>
     <div class="vig" role="note">
+      <div class="warn" id="espAviso"><strong>24/12 y 31/12:</strong> rige una grilla especial. Solo está cargada la de Intercórdoba; para Fono Bus y Mi Bus consultá a la empresa. Tocá «24 y 31/12» para verla.</div>
       <div class="ok"><strong>Horarios actualizados</strong> de Intercórdoba, Fono Bus y Mi Bus, vigentes desde el <strong>21/12/2026</strong>.</div>
     </div>
   </header>
@@ -132,6 +133,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
           <button type="button" id="dH" aria-pressed="true">Hábil</button>
           <button type="button" id="dS" aria-pressed="false">Sábado</button>
           <button type="button" id="dD" aria-pressed="false">Dom · Fer</button>
+          <button type="button" id="dE" aria-pressed="false">24 y 31/12</button>
         </div>
       </div>
       <div class="field time"><span class="lbl">Salir desde las (24 h)</span><div class="hm"><select id="hh" aria-label="Hora"></select><span>:</span><select id="mm" aria-label="Minutos"></select></div></div>
@@ -397,12 +399,12 @@ function nowBA(){
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return {wd:p.weekday, hm:p.hour.replace('24','00')+':'+p.minute, ymd:p.year+'-'+p.month+'-'+p.day};
 }
-function setDay(d){ if(d!==day) {} day=d; $('dH').setAttribute('aria-pressed',d==='H'); $('dS').setAttribute('aria-pressed',d==='S'); $('dD').setAttribute('aria-pressed',d==='D'); render(); }
+function setDay(d){ if(d!==day) {} day=d; $('dH').setAttribute('aria-pressed',d==='H'); $('dS').setAttribute('aria-pressed',d==='S'); $('dD').setAttribute('aria-pressed',d==='D'); $('dE').setAttribute('aria-pressed',d==='E'); render(); }
 let live=true;
 const HOL={
 '2026-01-01':'Año Nuevo','2026-02-16':'Carnaval','2026-02-17':'Carnaval','2026-03-24':'Día de la Memoria','2026-04-02':'Día del Veterano de Malvinas','2026-04-03':'Viernes Santo','2026-05-01':'Día del Trabajador','2026-05-25':'Revolución de Mayo','2026-06-15':'Paso a la Inmortalidad de Güemes','2026-07-09':'Día de la Independencia','2026-08-17':'Paso a la Inmortalidad de San Martín','2026-10-12':'Diversidad Cultural','2026-11-09':'Visita del Papa','2026-11-10':'Visita del Papa (Córdoba)','2026-11-23':'Día de la Soberanía Nacional','2026-12-08':'Inmaculada Concepción','2026-12-25':'Navidad',
 '2027-01-01':'Año Nuevo','2027-02-08':'Carnaval','2027-02-09':'Carnaval','2027-03-24':'Día de la Memoria','2027-03-26':'Viernes Santo','2027-04-02':'Día del Veterano de Malvinas','2027-05-25':'Revolución de Mayo','2027-06-21':'Paso a la Inmortalidad de Güemes','2027-07-09':'Día de la Independencia','2027-08-16':'Paso a la Inmortalidad de San Martín','2027-10-11':'Diversidad Cultural','2027-12-08':'Inmaculada Concepción','2027-12-25':'Navidad'};
-function useNow(){ live=true; const n=nowBA(), fer=HOL[n.ymd]; setH(n.hm); day=(fer||n.wd==='Sun')?'D':n.wd==='Sat'?'S':'H'; setDay(day); $('livetxt').textContent='Con la fecha y hora de ahora ('+n.hm+'): '+(fer?'feriado, '+fer:n.wd==='Sun'?'domingo':n.wd==='Sat'?'sábado':'día hábil')+'. Se actualiza sola.'; }
+function useNow(){ live=true; const n=nowBA(), fer=HOL[n.ymd]; setH(n.hm); day=ESPD.includes(n.ymd)?'E':(fer||n.wd==='Sun')?'D':n.wd==='Sat'?'S':'H'; setDay(day); $('livetxt').textContent='Con la fecha y hora de ahora ('+n.hm+'): '+(day==='E'?'grilla especial 24 y 31/12':fer?'feriado, '+fer:n.wd==='Sun'?'domingo':n.wd==='Sat'?'sábado':'día hábil')+'. Se actualiza sola.'; }
 setInterval(()=>{ if(live) useNow(); },30000);
 
 for(let i=0;i<24;i++){const o=document.createElement('option');o.value=o.textContent=String(i).padStart(2,'0');$('hh').appendChild(o);}
@@ -410,6 +412,44 @@ for(let i=0;i<60;i++){const o=document.createElement('option');o.value=o.textCon
 const getH=()=>$('hh').value+':'+$('mm').value, setH=v=>{$('hh').value=v.slice(0,2);$('mm').value=v.slice(3,5);};
 // Servicios Intercórdoba a El Talar (Mendiolaza): solo CBA↔TALAR, solo días hábiles, sin tarifa
 const TALAR={ida:[['11:50','12:40'],['17:00','17:50'],['18:00','18:50'],['20:00','20:50']],vuelta:[['07:00','07:50'],['08:00','08:50']]};
+// Grilla especial 24/12 y 31/12/2026: solo Intercórdoba (reemplaza toda la grilla de esos días)
+const ESPD=['2026-12-24','2026-12-31'];
+const PE=x=>x.split('\n').map(l=>{const [e,d,t,n]=l.split('|');return {e,d,n,t:t.split(',').map(v=>v==='-'?null:v)}});
+const ESP={ida:PE(`INTER|ESP|05:40,06:40,-,06:55,-,-,07:10,-,-,-,-
+INTER|ESP|-,-,-,06:10,-,-,06:30,06:45,06:55,-,07:30
+INTER|ESP|07:00,08:05,-,08:25,-,-,08:40,08:55,09:05,-,09:40
+INTER|ESP|07:40,08:45,-,09:00,-,-,09:20,-,-,-,-
+INTER|ESP|09:00,10:05,-,10:20,-,-,10:40,10:55,11:05,-,11:40
+INTER|ESP|09:40,10:45,-,11:00,-,-,11:20,-,-,-,-
+INTER|ESP|10:50,11:55,-,12:15,-,-,12:35,12:45,12:55,-,-
+INTER|ESP|11:40,12:45,-,13:05,-,-,13:20,13:35,13:45,-,14:20
+INTER|ESP|12:20,13:25,-,13:40,-,-,14:00,-,-,-,-
+INTER|ESP|13:00,14:05,-,14:20,-,-,14:40,-,-,-,-
+INTER|ESP|14:20,15:25,-,15:45,-,-,16:00,-,-,-,-
+INTER|ESP|15:20,16:25,-,16:40,-,-,17:00,-,-,-,-
+INTER|ESP|16:10,17:15,-,17:35,-,-,17:50,-,-,-,-
+INTER|ESP|17:00,18:05,-,18:20,-,-,18:40,-,-,-,-
+INTER|ESP|17:40,18:45,-,19:05,-,-,19:20,-,-,-,-
+INTER|ESP|18:20,19:20,-,19:35,-,-,19:50,-,-,-,-
+INTER|ESP|19:20,20:25,-,20:40,-,-,21:00,-,-,-,-
+INTER|ESP|20:25,21:30,-,21:45,-,-,22:05,-,-,-,-`),vuelta:PE(`INTER|ESP|-,-,-,-,05:40,-,-,06:00,-,06:20,07:20
+INTER|ESP|-,-,-,-,06:35,-,-,06:55,-,07:15,08:15
+INTER|ESP|07:00,-,07:35,07:45,08:00,-,-,08:20,-,08:40,09:40
+INTER|ESP|-,-,-,-,07:05,-,-,07:25,-,07:45,08:45
+INTER|ESP|-,-,-,-,07:20,-,-,07:40,-,08:00,09:00
+INTER|ESP|08:00,-,08:35,08:45,09:00,-,-,09:20,-,09:40,10:40
+INTER|ESP|-,-,-,-,09:40,-,-,10:00,-,10:20,11:20
+INTER|ESP|10:00,-,10:35,10:45,11:00,-,-,11:20,-,11:40,12:40
+INTER|ESP|-,-,-,-,11:40,-,-,12:00,-,12:20,13:20
+INTER|ESP|12:20,-,12:55,13:05,13:20,-,-,13:40,-,14:00,15:00|TRANSBORDO
+INTER|ESP|-,-,-,-,13:20,-,-,13:40,-,14:00,15:00
+INTER|ESP|-,-,-,-,14:10,-,-,14:30,-,14:50,15:50
+INTER|ESP|-,-,-,-,15:00,-,-,15:20,-,15:40,16:40
+INTER|ESP|-,-,-,-,15:40,-,-,16:00,-,16:20,17:20
+INTER|ESP|-,-,-,-,16:40,-,-,16:55,-,17:10,18:10
+INTER|ESP|-,-,-,-,17:20,-,-,17:40,-,18:00,19:00
+INTER|ESP|-,-,-,-,18:20,-,-,18:40,-,19:00,20:00
+INTER|ESP|-,-,-,-,20:00,-,-,20:15,-,20:30,21:30`)};
 const OCULTAS=['EL PUEBLITO','CERRO AZUL','LA PAMPA','LA QUEBRADA']; // sin columna en la grilla vigente: no se ofrecen
 for (const s of stops){ if(OCULTAS.includes(s)) continue; for (const id of ['orig','dest']){ const o=document.createElement('option'); o.value=s; o.textContent=nice(s); $(id).appendChild(o); } if(s==='CORDOBA') for (const id of ['orig','dest']){ const o=document.createElement('option'); o.value='EL TALAR'; o.textContent='El Talar (servicios que entran al Talar)'; $(id).appendChild(o); } }
 $('orig').value='AGUA DE ORO'; $('dest').value='CORDOBA';
@@ -426,7 +466,7 @@ function services(o,d){
   }
   const dir = stops.indexOf(o) < stops.indexOf(d) ? 'ida' : 'vuelta';
   const names = D[dir], io = names.indexOf(o), id = names.indexOf(d);
-  return D[day==='H'?'H':'F'][dir].filter(r => day==='H' || (day==='S' ? r.d!=='D. y FER' : r.d!=='SABADO')).filter(r => r.t[io] && r.t[id]).map(r => ({e:r.e, dep:r.t[io], arr:r.t[id], n:(r.n==='TRANSBORDO' && !(io<names.indexOf('AGUA DE ORO') && id>names.indexOf('AGUA DE ORO'))) ? undefined : r.n, lv: day!=='H' && r.d==='L a V'})).filter((x,i,arr)=>arr.findIndex(y=>y.e===x.e&&y.dep===x.dep&&y.arr===x.arr)===i).sort((a,b)=>mins(a.dep)-mins(b.dep));
+  return (day==='E'?ESP:D[day==='H'?'H':'F'])[dir].filter(r => day==='H' || day==='E' || (day==='S' ? r.d!=='D. y FER' : r.d!=='SABADO')).filter(r => r.t[io] && r.t[id]).map(r => ({e:r.e, dep:r.t[io], arr:r.t[id], n:(r.n==='TRANSBORDO' && !(io<names.indexOf('AGUA DE ORO') && id>names.indexOf('AGUA DE ORO'))) ? undefined : r.n, lv: day!=='H' && r.d==='L a V'})).filter((x,i,arr)=>arr.findIndex(y=>y.e===x.e&&y.dep===x.dep&&y.arr===x.arr)===i).sort((a,b)=>mins(a.dep)-mins(b.dep));
 }
 
 function render(){
@@ -434,12 +474,13 @@ function render(){
   const tal=(o==='EL TALAR'||d==='EL TALAR'); // solo Inter hace estos servicios: se ocultan Fono y Mi Bus
   for (const k of ['fF','fM']) $(k).style.display = tal ? 'none' : '';
   if (tal && (emp==='FONO'||emp==='MI BUS')){ emp='*'; for (const k in F) $(k).setAttribute('aria-pressed',k==='f0'); }
+  const espNote=(day==='E' && !tal && (emp==='*'||emp==='INTER')) ? '<div class="panel"><p class="empty"><strong>Grilla especial 24/12 y 31/12.</strong> Solo está cargada la de Intercórdoba. Para Fono Bus y Mi Bus consultá a la empresa.</p></div>' : '';
   if (o===d){ res.innerHTML='<div class="panel"><p class="empty">Elegí un destino distinto del origen.</p></div>'; return; }
   if ((o==='EL TALAR' || d==='EL TALAR') && !((o==='CORDOBA'||d==='CORDOBA'))){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">Los servicios a El Talar (Mendiolaza) unen solo Córdoba con El Talar.</p></div>'; return; }
-  if ((o==='EL TALAR' || d==='EL TALAR') && day!=='H'){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">Los servicios a El Talar (Mendiolaza) funcionan solo en días hábiles.</p></div>'; return; }
+  if ((o==='EL TALAR' || d==='EL TALAR') && day!=='H'){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">Los servicios a El Talar (Mendiolaza) '+(day==='E'?'no funcionan el 24/12 ni el 31/12.':'funcionan solo en días hábiles.')+'</p></div>'; return; }
   const all0 = services(o,d), all = emp==='*' ? all0 : all0.filter(s=>s.e===emp);
   $('todos').hidden = !all.length;
-  if (!all.length){ res.innerHTML='<div class="panel"><p class="empty">'+(all0.length ? 'Esa empresa no tiene servicios entre estas dos localidades en este tipo de día.' : 'Ningún servicio une estas dos localidades en este tipo de día.')+'</p></div>'; return; }
+  if (!all.length){ res.innerHTML=espNote+'<div class="panel"><p class="empty">'+(day==='E' && emp!=='*' && emp!=='INTER' ? 'La grilla especial del 24/12 y 31/12 de esa empresa todavía no está cargada. Consultala con la empresa.' : all0.length ? 'Esa empresa no tiene servicios entre estas dos localidades en este tipo de día.' : 'Ningún servicio une estas dos localidades en este tipo de día.')+'</p></div>'; return; }
   const h = getH(), t0 = mins(h);
   let list = all.filter(s => mins(s.dep) >= t0), wrapped = false;
   if (!list.length){ list = all; wrapped = true; }
@@ -449,7 +490,7 @@ function render(){
   $('todos').textContent = showAll ? 'Ocultar la lista completa' : 'Ver todos los horarios ('+all.length+')';
   const full = showAll ? `<div class="panel"><span class="lbl">Todos los horarios · ${nice(o)} → ${nice(d)}</span><div class="list">${all.map(s=>`
       <div class="item${!wrapped && mins(s.dep)<t0 ? ' past':''}"><span class="t">${s.dep}</span><div class="who">${chip(s.e)}${tagOf(s)}</div><span class="a">llega ${s.arr}${s.lv?' · figura L a V':''}</span></div>`).join('')}</div></div>` : '';
-  res.innerHTML = `
+  res.innerHTML = espNote + `
     <div class="next">
       <span class="lbl">${wrapped ? 'Primer servicio del día' : 'Próximo servicio'}</span>
       <div class="big">${n.dep}</div>
@@ -466,7 +507,8 @@ $('orig').onchange=$('dest').onchange=render;
 $('hh').onchange=$('mm').onchange=()=>{ live=false; $('livetxt').textContent='Hora elegida a mano. Tocá "Próximo ya" para volver a la hora de ahora.'; render(); };
 $('swap').onclick=()=>{const a=$('orig').value;$('orig').value=$('dest').value;$('dest').value=a;render();};
 const manual=d=>()=>{ live=false; $('livetxt').textContent='Tipo de día elegido a mano. Tocá "Próximo ya" para volver a la fecha y hora de ahora.'; setDay(d); };
-$('dH').onclick=manual('H'); $('dS').onclick=manual('S'); $('dD').onclick=manual('D');
+$('dH').onclick=manual('H'); $('dS').onclick=manual('S'); $('dD').onclick=manual('D'); $('dE').onclick=manual('E');
+if(nowBA().ymd>'2026-12-31'){ $('dE').style.display='none'; $('espAviso').style.display='none'; }
 $('ahora').onclick=useNow;
 const F={f0:'*',fI:'INTER',fF:'FONO',fM:'MI BUS'};
 for (const id in F) $(id).onclick=()=>{ emp=F[id]; for (const k in F) $(k).setAttribute('aria-pressed',k===id); render(); };
