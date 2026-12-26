@@ -673,6 +673,76 @@ INTER|ESP|19:00,19:10,19:20,-,19:25,19:25,19:35,19:45,20:40
 INTER|ESP|20:00,20:10,20:20,-,20:25,20:25,20:35,20:45,21:40
 INTER|ESP|-,-,-,20:30,-,20:40,20:50,21:00,21:55|POR AEROPUERTO+SALE DE CABANA
 INTER|ESP|21:00,21:09,21:18,-,21:22,21:22,21:32,21:40,22:30`)};
+// Grilla sábados, domingos y feriados del E-57 (vigencia 01/11/2026). Los servicios 'SOLO SÁBADOS' no rigen domingos ni feriados
+const R57W={ida:P57(`INTER|F|06:20,07:15,07:25,07:35,07:35,-,07:40,07:50,08:00
+INTER|F|07:00,07:55,08:05,08:15,08:15,-,08:20,08:30,08:40
+INTER|F|07:25,08:20,08:30,08:40,08:40,-,08:45,08:55,09:05
+INTER|F|08:00,08:55,09:05,09:15,09:15,-,09:20,09:30,09:40
+INTER|F|08:40,09:35,09:45,09:55,09:55,-,-,-,-|POR AEROPUERTO+HASTA ECCO
+INTER|F|09:00,09:55,10:05,10:15,10:15,-,10:20,10:30,10:40
+INTER|F|09:40,10:35,10:45,10:55,10:55,-,11:00,11:10,11:20
+INTER|F|10:15,11:10,11:20,11:30,11:30,-,11:35,11:45,11:55
+INTER|F|10:40,11:35,11:45,11:55,11:55,-,12:00,12:10,12:20
+INTER|F|10:55,11:50,12:00,12:10,-,12:20,-,-,-|POR AEROPUERTO+HASTA CABANA
+INTER|F|11:20,12:15,12:25,12:35,12:35,-,12:40,12:50,13:00
+INTER|F|12:00,12:55,13:05,13:15,13:15,-,13:20,13:30,13:40
+INTER|F|12:30,13:25,13:35,13:45,13:45,-,13:50,14:00,14:10
+INTER|F|13:00,13:55,14:05,14:15,14:15,-,14:20,14:30,14:40
+INTER|F|13:30,14:25,14:35,14:45,14:45,-,14:50,15:00,-|HASTA RÍO CEBALLOS
+INTER|F|14:00,14:55,15:05,15:15,15:15,-,-,-,-|POR AEROPUERTO+HASTA ECCO
+INTER|F|14:10,15:05,15:15,15:25,15:25,-,15:30,15:40,15:50
+INTER|F|14:50,15:45,15:55,16:05,16:05,-,16:10,16:20,16:30
+INTER|F|15:30,16:25,16:35,16:45,16:45,-,16:50,17:00,17:10
+INTER|F|16:10,17:05,17:15,17:25,17:25,-,17:30,17:40,17:50
+INTER|F|16:40,17:35,17:45,17:55,17:55,-,18:00,18:10,18:20
+INTER|F|17:20,18:15,18:25,18:35,18:35,-,18:40,18:50,19:00
+INTER|F|18:00,18:55,19:05,19:15,19:15,-,19:20,19:30,19:40
+INTER|F|18:40,19:35,19:45,19:55,-,20:05,-,-,-|POR AEROPUERTO+HASTA CABANA
+INTER|F|19:00,19:55,20:05,20:15,20:15,-,20:20,20:30,20:40
+INTER|F|19:20,20:15,20:25,20:35,20:35,-,20:40,20:50,21:00
+INTER|F|19:50,20:45,20:55,21:05,21:05,-,21:10,21:20,21:30
+INTER|F|20:00,20:51,21:01,21:10,21:10,-,-,-,-|POR AEROPUERTO+HASTA ECCO
+INTER|F|20:20,21:15,21:25,21:35,21:35,-,-,-,-|HASTA ECCO
+INTER|F|20:40,21:35,21:45,21:55,21:55,-,22:00,22:10,22:20
+INTER|F|21:10,22:01,22:11,22:20,22:20,-,-,-,-|POR AEROPUERTO+HASTA ECCO
+INTER|F|21:30,22:25,22:35,22:45,22:45,-,22:50,23:00,23:10
+INTER|F|22:10,23:01,23:11,23:20,23:20,-,-,-,-|POR AEROPUERTO+HASTA ECCO
+INTER|F|22:30,23:20,23:28,23:38,23:38,-,23:42,23:51,00:00
+INTER|F|00:00,00:50,00:58,01:08,01:08,-,01:12,01:21,01:30`),vuelta:P57(`INTER|F|04:40,04:49,04:58,-,05:02,05:02,05:12,05:20,06:10
+INTER|F|05:05,05:15,05:25,-,05:30,05:30,05:40,05:50,06:45
+INTER|F|05:30,05:40,05:50,-,05:55,05:55,06:05,06:15,07:10
+INTER|F|06:00,06:10,06:20,-,06:25,06:25,06:35,06:45,07:40
+INTER|F|06:40,06:50,07:00,-,07:05,07:05,07:15,07:25,08:20
+INTER|F|-,-,-,07:15,-,07:26,07:37,07:49,08:50|POR AEROPUERTO+SALE DE CABANA
+INTER|F|07:25,07:35,07:45,-,07:50,07:50,08:00,08:10,09:05
+INTER|F|07:50,07:59,08:09,-,08:14,08:14,08:23,08:33,09:25|SOLO SÁBADOS
+INTER|F|08:10,08:20,08:30,-,08:35,08:35,08:45,08:55,09:50
+INTER|F|08:40,08:50,09:00,-,09:05,09:05,09:15,09:25,10:20
+INTER|F|09:00,09:10,09:20,-,09:25,09:25,09:35,09:45,10:40
+INTER|F|09:20,09:30,09:40,-,09:45,09:45,09:55,10:05,11:00
+INTER|F|10:00,10:10,10:20,-,10:25,10:25,10:35,10:45,11:40
+INTER|F|-,-,-,-,10:50,10:50,10:59,11:09,12:00|POR AEROPUERTO+SALE DE ECCO
+INTER|F|11:00,11:10,11:20,-,11:25,11:25,11:35,11:45,12:40
+INTER|F|11:30,11:40,11:50,-,11:55,11:55,12:05,12:15,13:10
+INTER|F|12:20,12:30,12:40,-,12:45,12:45,12:55,13:05,14:00
+INTER|F|12:50,13:00,13:10,-,13:15,13:15,13:25,13:35,14:30
+INTER|F|13:25,13:35,13:45,-,13:50,13:50,14:00,14:10,15:05
+INTER|F|14:00,14:10,14:20,-,14:25,14:25,14:35,14:45,15:40
+INTER|F|14:40,14:50,15:00,-,15:05,15:05,15:15,15:25,16:20
+INTER|F|15:20,15:30,15:40,-,15:45,15:45,15:55,16:05,17:00
+INTER|F|16:10,16:20,16:30,-,16:35,16:35,16:45,16:55,17:50
+INTER|F|17:00,17:10,17:20,-,17:25,17:25,17:35,17:45,18:40
+INTER|F|-,-,-,-,17:05,17:05,17:15,17:25,18:20|SALE DE ECCO
+INTER|F|17:45,17:55,18:05,-,18:10,18:10,18:20,18:30,19:25
+INTER|F|-,-,-,18:10,-,18:20,18:30,18:40,19:35|POR AEROPUERTO+SALE DE CABANA
+INTER|F|18:20,18:30,18:40,-,18:45,18:45,18:55,19:05,20:00
+INTER|F|19:00,19:10,19:20,-,19:25,19:25,19:35,19:45,20:40
+INTER|F|19:40,19:50,20:00,-,20:05,20:05,20:15,20:25,21:20
+INTER|F|-,-,-,20:15,-,20:25,20:35,20:45,21:40|POR AEROPUERTO+SALE DE CABANA
+INTER|F|20:20,20:30,20:40,-,20:45,20:45,20:55,21:05,22:00
+INTER|F|21:00,21:10,21:20,-,21:25,21:25,21:35,21:45,22:40
+INTER|F|22:00,22:10,22:20,-,22:25,22:25,22:35,22:45,23:40
+INTER|F|23:30,23:39,23:48,-,23:52,23:52,00:02,00:10,01:00`)};
 let line='E53';
 
 let day = 'H', emp = '*', showAll = false;
@@ -787,11 +857,11 @@ const chip = e => `<span class="chip ${cls(e)}">${e}</span>`;
 
 function services(o,d){
   if (line==='E57'){
-    const g57 = day==='H' ? R57 : (day==='E' && espK==='B') ? R57B : (day==='E' && espK==='A') ? R57A : null;
+    const g57 = day==='H' ? R57 : (day==='S' || day==='D') ? R57W : (day==='E' && espK==='B') ? R57B : (day==='E' && espK==='A') ? R57A : null;
     if (!g57) return [];
     const dir57 = S57.indexOf(o) < S57.indexOf(d) ? 'ida' : 'vuelta';
     const nm = dir57==='ida' ? S57 : S57.slice().reverse(), a=nm.indexOf(o), b=nm.indexOf(d);
-    return g57[dir57].filter(r=>r.t[a]&&r.t[b]).map(r=>({e:r.e,dep:r.t[a],arr:r.t[b],n:r.n})).sort((x,y)=>dm(x)-dm(y));
+    return g57[dir57].filter(r=>r.t[a]&&r.t[b]&&!(day==='D'&&/SOLO SÁBADOS/.test(r.n||''))).map(r=>({e:r.e,dep:r.t[a],arr:r.t[b],n:r.n})).sort((x,y)=>dm(x)-dm(y));
   }
   if (o==='EL TALAR' || d==='EL TALAR'){
     const par = (o==='CORDOBA' && d==='EL TALAR') ? TALAR.ida : (o==='EL TALAR' && d==='CORDOBA') ? TALAR.vuelta : [];
@@ -803,12 +873,13 @@ function services(o,d){
 }
 
 function render(){
+  if(line==='E57') $('okBox').innerHTML = day==='H' ? '<strong>Horarios de Intercórdoba</strong> (días hábiles), vigentes desde el <strong>21/12/2026</strong>.' : (day==='S'||day==='D') ? '<strong>Horarios de Intercórdoba</strong> (sábados, domingos y feriados), vigentes desde el <strong>01/11/2026</strong>.' : '<strong>Grilla especial de Intercórdoba</strong> para el '+ESPLAB[espK]+'.';
   const o=$('orig').value, d=$('dest').value, res=$('res');
   const tal=(o==='EL TALAR'||d==='EL TALAR'); // solo Inter hace estos servicios: se ocultan Fono y Mi Bus
   for (const k of ['fF','fM']) $(k).style.display = tal ? 'none' : '';
   if (tal && (emp==='FONO'||emp==='MI BUS')){ emp='*'; for (const k in F) $(k).setAttribute('aria-pressed',k==='f0'); }
   const espNote=(line==='E57') ? (day==='E' ? '<div class="panel"><p class="empty"><strong>Grilla especial '+ESPLAB[espK]+' del E-57.</strong> Reemplaza a la grilla de todo el día.</p></div>' : '') : (day==='E' && !tal && (emp==='*'||emp==='INTER')) ? '<div class="panel"><p class="empty"><strong>Grilla especial '+ESPLAB[espK]+'.</strong> Solo está cargada la de Intercórdoba. Para Fono Bus y Mi Bus consultá a la empresa.</p></div>' : '';
-  if (line==='E57' && o!==d && !(day==='H' || day==='E')){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">'+(day==='E'?'La grilla especial del E-57 para el '+ESPLAB[espK]+' todavía no está cargada. Consultala con la empresa.':'La grilla del E-57 para '+(day==='S'?'sábados':'domingos y feriados')+' todavía no está cargada. Consultala con la empresa.')+'</p></div>'; return; }
+  if (line==='E57' && o!==d && !(day==='H' || day==='E' || day==='S' || day==='D')){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">'+(day==='E'?'La grilla especial del E-57 para el '+ESPLAB[espK]+' todavía no está cargada. Consultala con la empresa.':'La grilla del E-57 para '+(day==='S'?'sábados':'domingos y feriados')+' todavía no está cargada. Consultala con la empresa.')+'</p></div>'; return; }
   if (o===d){ res.innerHTML='<div class="panel"><p class="empty">Elegí un destino distinto del origen.</p></div>'; return; }
   if ((o==='EL TALAR' || d==='EL TALAR') && !((o==='CORDOBA'||d==='CORDOBA'))){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">Los servicios a El Talar (Mendiolaza) unen solo Córdoba con El Talar.</p></div>'; return; }
   if ((o==='EL TALAR' || d==='EL TALAR') && day!=='H'){ $('todos').hidden=true; res.innerHTML='<div class="panel"><p class="empty">Los servicios a El Talar (Mendiolaza) '+(day==='E'?'no funcionan el '+ESPLAB[espK]+'.':'funcionan solo en días hábiles.')+'</p></div>'; return; }
