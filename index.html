@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://horariose53.vercel.app/og.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap">
 <style>
 :root{
   --bg:#efefef; --surface:#ffffff; --fg:#1a1a1a; --muted:#666666; --line:#d4d4d4;
@@ -90,6 +90,12 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .next .chip{outline:2px solid rgba(255,255,255,.55)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .next .chip{outline-color:rgba(0,0,0,.35)}}
 :root[data-theme="dark"] .next .chip{outline-color:rgba(0,0,0,.35)}
+/* Marca Intercórdoba: Inter gris + córdoba rojo, fondo blanco y borde rojo (igual en claro y oscuro) */
+.ic{white-space:nowrap;font-family:var(--font-num);font-weight:800;font-size:1.13em;line-height:1}.ic>span{color:#595959}.ic>b{color:#c00000;font-weight:inherit}
+.chip.INTER{background:#fff;box-shadow:inset 0 0 0 2px #c00000;letter-spacing:0}
+.next .chip.INTER{outline:0}
+.seg.emp #fI{background:#fff;box-shadow:inset 0 0 0 2px #c00000;flex:0 0 auto;padding-left:8px;padding-right:8px;opacity:1}
+.seg.emp #fI[aria-pressed=true]{box-shadow:inset 0 0 0 4px #c00000}
 .list{display:flex;flex-direction:column}
 .item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
@@ -150,7 +156,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
       <span class="lbl" id="empLbl">Empresa</span>
       <div class="seg emp" role="group" aria-label="Empresa">
         <button type="button" id="f0" aria-pressed="true">Todas</button>
-        <button type="button" id="fI" aria-pressed="false">Inter</button>
+        <button type="button" id="fI" aria-pressed="false"><span class="ic"><span>Inter</span><b>córdoba</b></span></button>
         <button type="button" id="fF" aria-pressed="false">Fono</button>
         <button type="button" id="fM" aria-pressed="false">Mi Bus</button>
       </div>
@@ -853,7 +859,7 @@ const mins = t => +t.slice(0,2)*60 + +t.slice(3,5);
 const dm = s => { const m=mins(s.dep); return (line==='E57' && m<180) ? m+1440 : m; }; // E-57: el servicio de las 00:00 es el último de la noche
 const cls = e => e.replace(' ','');
 const tagOf = s => line==='E57' ? (s.n ? s.n.split('+').map(x=>'<span class="direct">'+x+'</span>').join('') : '') : s.n==='DIRECTO' ? '<span class="direct">DIRECTO · no entra a Río Ceballos</span>' : s.n==='TRANSBORDO' ? '<span class="direct">TRANSBORDO · en Agua de Oro, combina con el servicio de las 13:20 a Córdoba</span>' : '';
-const chip = e => `<span class="chip ${cls(e)}">${e}</span>`;
+const chip = e => `<span class="chip ${cls(e)}">${e==='INTER'?'<span class="ic"><span>Inter</span><b>córdoba</b></span>':e}</span>`;
 
 function services(o,d){
   if (line==='E57'){
