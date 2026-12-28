@@ -148,7 +148,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
           <button type="button" id="dD" aria-pressed="false">Dom · Fer</button>
           <button type="button" id="dE" aria-pressed="false">Fiestas</button>
         </div>
-        <div class="seg" id="espSub" role="group" aria-label="Grilla especial" style="display:none;margin-top:8px"><button type="button" id="eA" aria-pressed="true">24 y 31/12</button><button type="button" id="eB" aria-pressed="false">25/12 y 1/1</button></div>
+        <div class="seg" id="espSub" role="group" aria-label="Grilla especial" style="display:none;margin-top:8px"><button type="button" id="eA" aria-pressed="true">31/12</button><button type="button" id="eB" aria-pressed="false">1/1</button></div>
       </div>
       <div class="field time"><span class="lbl">Salir desde las (24 h)</span><div class="hm"><select id="hh" aria-label="Hora"></select><span>:</span><select id="mm" aria-label="Minutos"></select></div></div>
     </div>
@@ -774,7 +774,7 @@ const TALAR={ida:[['11:50','12:40'],['17:00','17:50'],['18:00','18:50'],['20:00'
 // Grilla especial 24/12 y 31/12/2026: solo Intercórdoba (reemplaza toda la grilla de esos días)
 const ESPD=['2026-12-24','2026-12-31','2026-12-25','2027-01-01'];
 const ESPK={'2026-12-24':'A','2026-12-31':'A','2026-12-25':'B','2027-01-01':'B'};
-const ESPLAB={A:'24 y 31/12',B:'25/12 y 1/1'};
+const ESPLAB={A:'31/12',B:'1/1'};
 let espK='A';
 const PE=x=>x.split('\n').map(l=>{const [e,d,t,n]=l.split('|');return {e,d,n,t:t.split(',').map(v=>v==='-'?null:v)}});
 const ESPA={ida:PE(`INTER|ESP|05:40,06:40,-,06:55,-,-,07:10,-,-,-,-
